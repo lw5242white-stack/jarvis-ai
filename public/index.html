@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>J.A.R.V.I.S.</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#030914;color:#d9f8ff;
+ font-family:Arial,sans-serif;min-height:100vh;
+ display:flex;flex-direction:column;align-items:center;
+}
+header{text-align:center;padding:25px 10px}
+h1{letter-spacing:9px;color:#65eaff;font-size:27px}
+#status{color:#5cbed2;font-size:12px;letter-spacing:3px}
+.reactor{
+ width:145px;height:145px;border-radius:50%;
+ border:3px solid #57eaff;margin:15px auto 25px;
+ box-shadow:0 0 20px #00bfff, inset 0 0 25px #00bfff;
+ display:grid;place-items:center;
+ animation:pulse 2s infinite;
+}
+.reactor div{
+ width:65px;height:65px;border-radius:50%;
+ background:#a4f8ff;box-shadow:0 0 30px #00cfff;
+}
+@keyframes pulse{50%{box-shadow:0 0 45px #00cfff,inset 0 0 35px #00cfff}}
+#chat{
+ width:min(92%,600px);height:42vh;overflow:auto;
+ border:1px solid #14536b;border-radius:15px;
+ padding:15px;background:#061321;
+}
+.msg{margin:12px 0;line-height:1.5;white-space:pre-wrap}
+.user{color:#fff;text-align:right}
+.jarvis{color:#6eeaff}
+.controls{
+ width:min(92%,600px);display:flex;gap:8px;margin:15px 0;
+}
+input{
+ flex:1;min-width:0;background:#081b2c;color:white;
+ border:1px solid #28718a;border-radius:12px;padding:14px;
+}
+button{
+ background:#087c9e;color:white;border:0;
+ border-radius:12px;padding:13px;font-weight:bold;
+}
+#mic{width:100%;max-width:600px;padding:18px;border-radius:30px}
+footer{color:#527889;font-size:11px;margin:18px}
+</style>
+</head>
+<body>
+<header>
+<h1>J.A.R.V.I.S.</h1>
+<div id="status">SYSTEM STANDBY</div>
+</header>
+
+<div class="reactor"><div></div></div>
+
+<div id="chat">
+<div class="msg jarvis">JARVIS: Good day. Systems are standing by. How may I assist you?</div>
+</div>
+
+<div class="controls">
+<input id="message" placeholder="Speak or type to JARVIS...">
+<button onclick="sendMessage()">SEND</button>
+</div>
+
+<button id="mic" onclick="listen()">🎙️ ACTIVATE VOICE</button>
+
+<footer>J.A.R.V.I.S. PERSONAL AI SYSTEM</footer>
+
+<script>
+const chat=document.getElementById("chat");
+const statusText=document.getElementById("status");
+const input=document.getElementById("message");
+let history=[];
+
+function addMessage(text,who){
+ const div=document.createElement("div");
+ div.className="msg "+who;
+ div.textContent=(who==="user"?"YOU: ":"JARVIS: ")+text;
+ chat.appendChild(div);
+ chat.scrollTop=chat.scrollHeight;
+}
+
+function speak(text){
+ const utterance=new SpeechSynthesisUtterance(text);
+ const voices=speechSynthesis.getVoices();
+ const british=voices.find(v=>v.lang==="en-GB");
+ if(british)utterance.voice=british;
+ utterance.rate=0.95;
+ utterance.pitch=0.85;
+ speechSynthesis.cancel();
+ speechSynthesis.speak(utterance);
+}
+
+async function sendMessage(){
+ const text=input.value.trim();
+ if(!text)return;
+ input.value="";
+ addMessage(text,"user");
+ history.push({role:"user",content:text});
+ statusText.textContent="THINKING...";
+ try{
+  const response=await fetch("/api/chat",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({messages:history})
+  });
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error||"Connection failed");
+  const reply=data.reply;
+  history.push({role:"assistant",content:reply});
+  addMessage(reply,"jarvis");
+  speak(reply);
+  statusText.textContent="SYSTEM ONLINE";
+ }catch(error){
+  addMessage(error.message,"jarvis");
+  statusText.textContent="CONNECTION ERROR";
+ }
+}
+
+input.addEventListener("keydown",e=>{
+ if(e.key==="Enter")sendMessage();
+});
+
+function listen(){
+ const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!Recognition){
+  alert("Voice recognition isn't supported in this browser. Please try Safari or Chrome.");
+  return;
+ }
+ const recognition=new Recognition();
+ recognition.lang="en-US";
+ recognition.onstart=()=>statusText.textContent="LISTENING...";
+ recognition.onresult=e=>{
+  input.value=e.results[0][0].transcript;
+  sendMessage();
+ };
+ recognition.onerror=()=>statusText.textContent="VOICE ERROR";
+ recognition.onend=()=>{
+  if(statusText.textContent==="LISTENING...")
+   statusText.textContent="SYSTEM ONLINE";
+ };
+ recognition.start();
+}
+</script>
+</body>
+</html>
