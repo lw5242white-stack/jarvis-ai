@@ -1,150 +1,375 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>J.A.R.V.I.S.</title>
+<meta name="theme-color" content="#050a14">
+<title>ASTRA AI</title>
+
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#030914;color:#d9f8ff;
- font-family:Arial,sans-serif;min-height:100vh;
- display:flex;flex-direction:column;align-items:center;
+* {
+  box-sizing: border-box;
 }
-header{text-align:center;padding:25px 10px}
-h1{letter-spacing:9px;color:#65eaff;font-size:27px}
-#status{color:#5cbed2;font-size:12px;letter-spacing:3px}
-.reactor{
- width:145px;height:145px;border-radius:50%;
- border:3px solid #57eaff;margin:15px auto 25px;
- box-shadow:0 0 20px #00bfff, inset 0 0 25px #00bfff;
- display:grid;place-items:center;
- animation:pulse 2s infinite;
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% 20%, #102c48 0%, #071321 42%, #030710 100%);
+  color: #d9f8ff;
+  font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
-.reactor div{
- width:65px;height:65px;border-radius:50%;
- background:#a4f8ff;box-shadow:0 0 30px #00cfff;
+
+header {
+  width: 100%;
+  text-align: center;
+  padding: 25px 12px 10px;
 }
-@keyframes pulse{50%{box-shadow:0 0 45px #00cfff,inset 0 0 35px #00cfff}}
-#chat{
- width:min(92%,600px);height:42vh;overflow:auto;
- border:1px solid #14536b;border-radius:15px;
- padding:15px;background:#061321;
+
+h1 {
+  font-size: 34px;
+  letter-spacing: 12px;
+  margin: 8px 0;
+  color: #75edff;
+  text-shadow: 0 0 20px #00bfff;
 }
-.msg{margin:12px 0;line-height:1.5;white-space:pre-wrap}
-.user{color:#fff;text-align:right}
-.jarvis{color:#6eeaff}
-.controls{
- width:min(92%,600px);display:flex;gap:8px;margin:15px 0;
+
+.subtitle {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #6b9eb5;
 }
-input{
- flex:1;min-width:0;background:#081b2c;color:white;
- border:1px solid #28718a;border-radius:12px;padding:14px;
+
+#status {
+  margin-top: 13px;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #55d9ed;
 }
-button{
- background:#087c9e;color:white;border:0;
- border-radius:12px;padding:13px;font-weight:bold;
+
+.reactor {
+  width: 155px;
+  height: 155px;
+  border-radius: 50%;
+  border: 2px solid #56eaff;
+  margin: 22px auto;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 25px #00bfff,
+              inset 0 0 30px #007ba8;
+  animation: pulse 2.5s infinite;
 }
-#mic{width:100%;max-width:600px;padding:18px;border-radius:30px}
-footer{color:#527889;font-size:11px;margin:18px}
+
+.core {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: radial-gradient(circle, white, #70eaff 40%, #0088bb);
+  box-shadow: 0 0 40px #00cfff;
+}
+
+@keyframes pulse {
+  50% {
+    box-shadow: 0 0 50px #00cfff,
+                inset 0 0 40px #00cfff;
+  }
+}
+
+#chat {
+  width: min(92%, 650px);
+  height: 43vh;
+  min-height: 230px;
+  overflow-y: auto;
+  border: 1px solid #176080;
+  border-radius: 17px;
+  padding: 16px;
+  background: rgba(4, 15, 29, .88);
+  box-shadow: 0 0 25px #00344a55;
+}
+
+.msg {
+  margin: 13px 0;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.user {
+  color: #ffffff;
+  text-align: right;
+}
+
+.astra {
+  color: #70eaff;
+}
+
+.controls {
+  width: min(92%, 650px);
+  display: flex;
+  gap: 8px;
+  margin: 15px 0 9px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  background: #081b2c;
+  color: white;
+  border: 1px solid #28718a;
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 15px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #64eaff;
+}
+
+button {
+  background: #087c9e;
+  color: white;
+  border: 1px solid #28c9ed;
+  border-radius: 12px;
+  padding: 12px 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .5;
+}
+
+#mic {
+  width: min(92%, 650px);
+  padding: 17px;
+  border-radius: 30px;
+  background: #073d59;
+}
+
+#stop {
+  margin-top: 9px;
+  background: #263342;
+  border-color: #466174;
+}
+
+footer {
+  color: #527889;
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin: 25px 0;
+}
+
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>J.A.R.V.I.S.</h1>
-<div id="status">SYSTEM STANDBY</div>
+  <h1>ASTRA</h1>
+  <div class="subtitle">
+    ADVANCED SYSTEM FOR THINKING, REASONING & ASSISTANCE
+  </div>
+  <div id="status">SYSTEM ONLINE</div>
 </header>
 
-<div class="reactor"><div></div></div>
+<div class="reactor">
+  <div class="core"></div>
+</div>
 
-<div id="chat">
-<div class="msg jarvis">JARVIS: Good day. Systems are standing by. How may I assist you?</div>
+<div id="chat" aria-live="polite">
+  <div class="msg astra">
+    ASTRA: Systems initialized. Good day. How may I assist you?
+  </div>
 </div>
 
 <div class="controls">
-<input id="message" placeholder="Speak or type to JARVIS...">
-<button onclick="sendMessage()">SEND</button>
+  <input
+    id="message"
+    placeholder="Talk to ASTRA..."
+    autocomplete="off"
+    aria-label="Message ASTRA"
+  >
+  <button id="send">SEND</button>
 </div>
 
-<button id="mic" onclick="listen()">🎙️ ACTIVATE VOICE</button>
+<button id="mic">🎙 ACTIVATE VOICE</button>
+<button id="stop">STOP SPEAKING</button>
 
-<footer>J.A.R.V.I.S. PERSONAL AI SYSTEM</footer>
+<footer>
+  ASTRA INTELLIGENCE SYSTEMS · VERSION 1.0
+</footer>
 
 <script>
-const chat=document.getElementById("chat");
-const statusText=document.getElementById("status");
-const input=document.getElementById("message");
-let history=[];
+const chat = document.getElementById("chat");
+const statusText = document.getElementById("status");
+const input = document.getElementById("message");
+const sendButton = document.getElementById("send");
+const micButton = document.getElementById("mic");
 
-function addMessage(text,who){
- const div=document.createElement("div");
- div.className="msg "+who;
- div.textContent=(who==="user"?"YOU: ":"JARVIS: ")+text;
- chat.appendChild(div);
- chat.scrollTop=chat.scrollHeight;
+let history = [];
+let busy = false;
+let recognition = null;
+
+function addMessage(text, who) {
+  const div = document.createElement("div");
+  div.className = "msg " + who;
+  div.textContent =
+    (who === "user" ? "YOU: " : "ASTRA: ") + text;
+
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
 }
 
-function speak(text){
- const utterance=new SpeechSynthesisUtterance(text);
- const voices=speechSynthesis.getVoices();
- const british=voices.find(v=>v.lang==="en-GB");
- if(british)utterance.voice=british;
- utterance.rate=0.95;
- utterance.pitch=0.85;
- speechSynthesis.cancel();
- speechSynthesis.speak(utterance);
+function speak(text) {
+  if (!("speechSynthesis" in window)) return;
+
+  speechSynthesis.cancel();
+
+  const utterance = new SpeechSynthesisUtterance(text);
+  const voices = speechSynthesis.getVoices();
+  const british = voices.find(v => v.lang === "en-GB");
+
+  if (british) utterance.voice = british;
+
+  utterance.rate = 0.95;
+  utterance.pitch = 0.85;
+
+  utterance.onend = () => {
+    if (!busy) statusText.textContent = "SYSTEM ONLINE";
+  };
+
+  speechSynthesis.speak(utterance);
 }
 
-async function sendMessage(){
- const text=input.value.trim();
- if(!text)return;
- input.value="";
- addMessage(text,"user");
- history.push({role:"user",content:text});
- statusText.textContent="THINKING...";
- try{
-  const response=await fetch("/api/chat",{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({messages:history})
+async function sendMessage() {
+  const text = input.value.trim();
+
+  if (!text || busy) return;
+
+  input.value = "";
+  addMessage(text, "user");
+
+  history.push({
+    role: "user",
+    content: text
   });
-  const data=await response.json();
-  if(!response.ok)throw new Error(data.error||"Connection failed");
-  const reply=data.reply;
-  history.push({role:"assistant",content:reply});
-  addMessage(reply,"jarvis");
-  speak(reply);
-  statusText.textContent="SYSTEM ONLINE";
- }catch(error){
-  addMessage(error.message,"jarvis");
-  statusText.textContent="CONNECTION ERROR";
- }
+
+  busy = true;
+  sendButton.disabled = true;
+  statusText.textContent = "PROCESSING REQUEST...";
+
+  try {
+    const response = await fetch("/api/chat", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        messages: history
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "AI connection failed");
+    }
+
+    if (!data.reply) {
+      throw new Error("ASTRA returned an empty response");
+    }
+
+    const reply = data.reply;
+
+    history.push({
+      role: "assistant",
+      content: reply
+    });
+
+    addMessage(reply, "astra");
+    statusText.textContent = "SPEAKING...";
+    speak(reply);
+
+  } catch (error) {
+    addMessage(error.message, "astra");
+    statusText.textContent = "CONNECTION ERROR";
+  } finally {
+    busy = false;
+    sendButton.disabled = false;
+
+    if (statusText.textContent === "PROCESSING REQUEST...") {
+      statusText.textContent = "SYSTEM ONLINE";
+    }
+  }
 }
 
-input.addEventListener("keydown",e=>{
- if(e.key==="Enter")sendMessage();
+sendButton.addEventListener("click", sendMessage);
+
+input.addEventListener("keydown", event => {
+  if (event.key === "Enter") sendMessage();
 });
 
-function listen(){
- const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!Recognition){
-  alert("Voice recognition isn't supported in this browser. Please try Safari or Chrome.");
-  return;
- }
- const recognition=new Recognition();
- recognition.lang="en-US";
- recognition.onstart=()=>statusText.textContent="LISTENING...";
- recognition.onresult=e=>{
-  input.value=e.results[0][0].transcript;
-  sendMessage();
- };
- recognition.onerror=()=>statusText.textContent="VOICE ERROR";
- recognition.onend=()=>{
-  if(statusText.textContent==="LISTENING...")
-   statusText.textContent="SYSTEM ONLINE";
- };
- recognition.start();
-}
+micButton.addEventListener("click", () => {
+  const Recognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+  if (!Recognition) {
+    alert("Speech recognition is not supported in this browser.");
+    return;
+  }
+
+  if (recognition) {
+    recognition.stop();
+    recognition = null;
+  }
+
+  recognition = new Recognition();
+  recognition.lang = "en-US";
+  recognition.interimResults = false;
+
+  recognition.onstart = () => {
+    statusText.textContent = "LISTENING...";
+    micButton.textContent = "LISTENING...";
+  };
+
+  recognition.onresult = event => {
+    input.value = event.results[0][0].transcript;
+    sendMessage();
+  };
+
+  recognition.onerror = () => {
+    statusText.textContent = "VOICE ERROR";
+  };
+
+  recognition.onend = () => {
+    micButton.textContent = "🎙 ACTIVATE VOICE";
+
+    if (!busy && statusText.textContent === "LISTENING...") {
+      statusText.textContent = "SYSTEM ONLINE";
+    }
+
+    recognition = null;
+  };
+
+  recognition.start();
+});
+
+document.getElementById("stop").addEventListener("click", () => {
+  if ("speechSynthesis" in window) {
+    speechSynthesis.cancel();
+  }
+
+  statusText.textContent = busy
+    ? "PROCESSING REQUEST..."
+    : "SYSTEM ONLINE";
+});
 </script>
+
 </body>
 </html>
